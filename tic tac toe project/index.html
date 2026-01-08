@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Glowing Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="x-turn">
+
+<header class="top">
+    <h1>TIC TAC TOE</h1>
+    <div class="turn">
+        <span id="turnIndicator" class="dot x"></span>
+        <span id="turnText">X Turn</span>
+    </div>
+</header>
+
+<main class="board">
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+</main>
+
+<footer class="bottom">
+    <div class="score">
+        <span>X <b id="scoreX">0</b></span>
+        <span>O <b id="scoreO">0</b></span>
+    </div>
+    <div class="actions">
+        <button id="restart">Restart</button>
+        <button id="mode">Vs Computer</button>
+    </div>
+</footer>
+
+<div id="celebrate" class="celebrate">
+    <h2 id="celebrateText"></h2>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
