@@ -8,6 +8,10 @@ const scoreO = document.getElementById("scoreO");
 const celebrate = document.getElementById("celebrate");
 const celebrateText = document.getElementById("celebrateText");
 
+const moveSound = new Audio('sound/click.wav'); 
+const winSound = new Audio('sound/win.wav'); 
+const drawSound = new Audio('sound/lose.wav'); 
+
 let board = ["","","","","","","","",""];
 let current = "X";
 let active = true;
@@ -36,6 +40,9 @@ function makeMove(i, player) {
     board[i] = player;
     cells[i].textContent = player;
     cells[i].classList.add(player.toLowerCase());
+
+    moveSound.currentTime = 0;
+    moveSound.play();
 
     if (checkWin(player)) return;
 
@@ -73,6 +80,7 @@ function checkWin(player) {
             if (player==="X") scoreX.textContent = ++xScore;
             else scoreO.textContent = ++oScore;
 
+            winSound.play();
             showCelebration(player);
             return true;
         }
@@ -80,6 +88,7 @@ function checkWin(player) {
 
     if (!board.includes("")) {
         active = false;
+        drawSound.play();
         showDraw();
     }
     return false;
